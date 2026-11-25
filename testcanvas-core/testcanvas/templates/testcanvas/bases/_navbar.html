@@ -7,6 +7,7 @@
       - the small application logo (left side),
       - the application name (settings-driven ``navbar_logo_text``),
       - plugin-provided navigation links,
+      - the "About" page link,
       - the language switcher,
       - the logout button (only when the host sets TESTCANVAS_LOGOUT_URL).
 
@@ -36,6 +37,10 @@
         {% endif %}
         <a class="nav-link full-page-spinner" href="{% url 'testcanvas:collection_tree' %}">
             {% translate "Manage collections" %}
+        </a>
+        <a class="nav-link full-page-spinner{% if request.resolver_match.view_name == 'testcanvas:about' %} is-active{% endif %}"
+           href="{% url 'testcanvas:about' %}">
+            {% translate "About" %}
         </a>
         {# Language switcher: POSTs to set_language and reloads the current page. #}
         <form action="{% url 'set_language' %}" method="post" class="lang-form">

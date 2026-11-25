@@ -1,11 +1,11 @@
 {% extends "testcanvas/bases/base_page.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% block title %}{% translate "TestCanvas App" %}{% endblock %}
 {% block page_heading %}{% translate "Application flows" %}{% endblock %}
 {% block wrap_class %}wrap-wide{% endblock %}
 {% block extra_css %}
     {# DataTables: rich table with search, sort, pagination. Bootstrap 5 compatible. #}
-    <link href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'vendor/datatables-2.1.8/dataTables.bootstrap5.min.css' %}">
     <style>
         /* Make the "Create a new flow" accordion stand out from the page background. */
         #create-flow-accordion .accordion-item {
@@ -157,9 +157,9 @@
 {% endblock %}
 {% block extra_js %}
     {# DataTables 2.x still depends on jQuery, so jQuery must be loaded first. #}
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js"></script>
+    <script src="{% static 'vendor/jquery-3.7.1/jquery.min.js' %}"></script>
+    <script src="{% static 'vendor/datatables-2.1.8/dataTables.min.js' %}"></script>
+    <script src="{% static 'vendor/datatables-2.1.8/dataTables.bootstrap5.min.js' %}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var tableEl = document.getElementById('maps-table');

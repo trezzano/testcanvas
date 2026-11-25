@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Locally hosted UI fonts (replaces the former Google Fonts CDN link)
+
+   Served from static files so TestCanvas works offline / behind firewalls
+   and does not leak visitor IPs to third-party font CDNs.
+
+   Source: Fontsource packages (@fontsource/inter, @fontsource/inter-tight,
+   @fontsource/jetbrains-mono) v5.1.0, "latin" subset. The latin subset covers
+   Basic Latin + Latin-1 Supplement, which includes Italian accented letters.
+   Licence: SIL Open Font License 1.1.
+   ========================================================================== */
+
+/* Inter: body / UI text */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('inter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('inter-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('inter-latin-600-normal.woff2') format('woff2');
+}
+
+/* Inter Tight: headings */
+@font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('inter-tight-latin-600-normal.woff2') format('woff2');
+}
+
+/* JetBrains Mono: monospace fallback after Geist Mono */
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('jetbrains-mono-latin-400-normal.woff2') format('woff2');
+}
+

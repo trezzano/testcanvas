@@ -100,7 +100,7 @@
     {% include "testcanvas/shared/_shared_detail_sidebar.html" %}
 {% endblock %}
 {% block extra_js %}
-    <script src="https://unpkg.com/cytoscape@3.28.1/dist/cytoscape.min.js"></script>
+    <script src="{% static 'vendor/cytoscape-3.28.1/cytoscape.min.js' %}"></script>
     <script>
         // Ready-to-use Cytoscape elements (nodes + edges) built by the view.
         // Each node already carries its label, type, coverage flag and edit URL,

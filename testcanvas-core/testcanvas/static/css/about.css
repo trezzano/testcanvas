@@ -1,0 +1,221 @@
+/* ==========================================================================
+   About page
+
+   Visual language borrowed from the public landing page (testcanvas.app):
+   Swiss-style grid, hard 1px ink rules, oversized tight headings, monospace
+   metadata labels and a single pink "signal" accent.
+
+   Colours come exclusively from the theme tokens defined in testcanvas.css,
+   so a host custom theme (testcanvas-custom-theme.css) restyles this page
+   too. Everything is scoped under .about to avoid leaking into other pages.
+   ========================================================================== */
+
+.about {
+    --about-rule: 1px solid var(--tc-ink, #000);
+    color: var(--tc-text);
+    background: var(--tc-surface);
+    border: var(--about-rule);
+}
+
+/* Monospace metadata label ("machine" tone) */
+.about__mono {
+    font-family: var(--tc-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    text-transform: lowercase;
+    color: var(--tc-text-muted);
+    margin: 0;
+}
+
+/* Oversized, tightly tracked display heading */
+.about__display {
+    font-family: var(--tc-font-heading);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    margin: 0;
+}
+
+/* ---- Hero: headline on the left, animated logo "figure" on the right ---- */
+.about__hero {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    padding: 2.5rem;
+}
+
+.about__title {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    margin-top: 1.25rem;
+}
+
+/* Pink accent on the brand name inside the headline */
+.about__title a {
+    color: inherit;
+    text-decoration: none;
+    box-shadow: inset 0 -0.12em 0 var(--tc-signal);
+    transition: color var(--tc-transition);
+}
+
+.about__title a:hover {
+    color: var(--tc-signal);
+}
+
+.about__lead {
+    margin-top: 1.5rem;
+    max-width: 36rem;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    color: var(--tc-text-muted);
+}
+
+.about__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+/* Square, flat buttons: ink fill turning pink on hover */
+.about__btn {
+    display: inline-block;
+    padding: 0.9rem 1.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: var(--about-rule);
+    transition: background var(--tc-transition), color var(--tc-transition);
+}
+
+.about__btn--solid {
+    background: var(--tc-ink, #000);
+    color: var(--tc-on-ink, #fff);
+}
+
+.about__btn--solid:hover {
+    background: var(--tc-signal);
+    border-color: var(--tc-signal);
+    color: var(--tc-ink, #000);
+}
+
+.about__btn--ghost {
+    background: transparent;
+    color: var(--tc-ink, #000);
+}
+
+.about__btn--ghost:hover {
+    background: var(--tc-ink, #000);
+    color: var(--tc-on-ink, #fff);
+}
+
+.about__btn:focus-visible,
+.about a:focus-visible {
+    outline: 3px solid var(--tc-signal);
+    outline-offset: 3px;
+}
+
+.about__figure {
+    margin: 0;
+}
+
+.about__figure-frame {
+    border: var(--about-rule);
+    padding: 1.5rem;
+}
+
+.about__figure svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.about__caption {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+}
+
+/* ---- Fact / feature grid: cells separated by ink rules ------------------- */
+.about__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: var(--about-rule);
+}
+
+.about__cell {
+    padding: 1.5rem;
+    border-right: var(--about-rule);
+}
+
+.about__cell:last-child {
+    border-right: 0;
+}
+
+.about__cell h3 {
+    font-family: var(--tc-font-heading);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0.75rem 0 0.5rem;
+}
+
+.about__cell p {
+    margin: 0;
+    color: var(--tc-text-muted);
+}
+
+/* ---- Footer strip: disclaimer + version ---------------------------------- */
+.about__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 2.5rem;
+    border-top: var(--about-rule);
+    border-left: 4px solid var(--tc-signal);
+}
+
+/* ---- Animated logo: the check mark draws cell by cell, holds, repeats ---- */
+@keyframes about-draw {
+    0%, 8%   { stroke-dashoffset: 1; opacity: 1; }
+    40%, 88% { stroke-dashoffset: 0; opacity: 1; }
+    96%      { stroke-dashoffset: 0; opacity: 0; }
+    100%     { stroke-dashoffset: 1; opacity: 0; }
+}
+@keyframes about-n1 { 0%, 6%  { opacity: 0; } 8%, 88%  { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes about-n2 { 0%, 22% { opacity: 0; } 24%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes about-n3 { 0%, 38% { opacity: 0; } 40%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+
+.about__logo-ink   { fill: var(--tc-ink, #000); }
+.about__logo-pink  { fill: var(--tc-signal); }
+.about__logo-check { fill: none; stroke: var(--tc-signal); stroke-width: 12; stroke-linejoin: miter; }
+
+.about__logo-check { stroke-dasharray: 1; animation: about-draw 5s cubic-bezier(.4, 0, .2, 1) infinite; }
+.about__n1 { animation: about-n1 5s infinite; }
+.about__n2 { animation: about-n2 5s infinite; }
+.about__n3 { animation: about-n3 5s infinite; }
+
+/* Respect users who asked the OS to reduce motion: show the final frame. */
+@media (prefers-reduced-motion: reduce) {
+    .about__logo-check, .about__n1, .about__n2, .about__n3 {
+        animation: none;
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+}
+
+/* ---- Responsive ---------------------------------------------------------- */
+@media (max-width: 992px) {
+    .about__hero { grid-template-columns: 1fr; }
+    .about__figure { max-width: 320px; }
+    .about__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about__cell:nth-child(2n) { border-right: 0; }
+    .about__cell:nth-child(-n+2) { border-bottom: var(--about-rule); }
+}
+
+@media (max-width: 576px) {
+    .about__hero, .about__footer { padding: 1.5rem; }
+    .about__grid { grid-template-columns: 1fr; }
+    .about__cell { border-right: 0; border-bottom: var(--about-rule); }
+    .about__cell:last-child { border-bottom: 0; }
+}
+

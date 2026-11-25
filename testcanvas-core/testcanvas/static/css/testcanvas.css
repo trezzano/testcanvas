@@ -62,8 +62,9 @@
     --tc-on-status:      #FFFFFF; /* Text on solid status fills (danger/info button hover) */
 
     /* ---- 1.4 Typography ---------------------------------------------------
-       Web fonts are loaded in base.html (Google Fonts). If you switch to other
-       families, load them in your custom theme file (e.g. with @import). */
+       Web fonts are self-hosted (static/vendor/fonts/fonts.css + fonts-geist.css,
+       linked in base.html). If you switch to other families, load them in your
+       custom theme file (e.g. with @import). */
     --tc-font-sans:      'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --tc-font-heading:   'Inter Tight', 'Inter', system-ui, sans-serif;
     --tc-font-mono:      'Geist Mono', ui-monospace, 'SF Mono', Consolas, monospace;

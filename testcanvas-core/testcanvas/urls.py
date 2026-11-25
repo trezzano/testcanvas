@@ -43,6 +43,8 @@ from .views.standard_views import (
     collection_delete,
     # settings (field visibility)
     project_field_settings,
+    # static informational page
+    about,
 )
 from .views.collection_hierarchy_views import (
     # nested (folder/sub-folder) hierarchy operations
@@ -119,5 +121,8 @@ urlpatterns = [
 
     # settings — optional field visibility
     path('settings/fields/', project_field_settings, name='project_field_settings'),
+
+    # about page (linked from the top navbar)
+    path('about/', about, name='about'),
 
 ]

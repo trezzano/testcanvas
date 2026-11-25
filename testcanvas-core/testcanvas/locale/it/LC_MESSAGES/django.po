@@ -2098,3 +2098,70 @@ msgstr ""
 
 #~ msgid "English"
 #~ msgstr "Inglese"
+#: testcanvas/templates/testcanvas/about.html
+#: testcanvas/templates/testcanvas/bases/_navbar.html
+msgid "About"
+msgstr "Informazioni"
+#: testcanvas/templates/testcanvas/about.html
+msgid "This system is powered by"
+msgstr "Questo sistema è powered by"
+
+#: testcanvas/templates/testcanvas/about.html
+msgid "powered by / on-premise / istqb principles"
+msgstr "powered by / on-premise / principi istqb"
+
+#: testcanvas/templates/testcanvas/about.html
+msgid "TestCanvas links requirements, tests and results in a single canvas. It runs in your infrastructure and works only with the AI your company has already chosen."
+msgstr "TestCanvas collega requisiti, test e risultati in un unico canvas. Si installa nella tua infrastruttura e lavora solo con l’AI che la tua azienda ha già scelto."
+
+#: testcanvas/templates/testcanvas/about.html
+msgid "Visit"
+msgstr "Visita"
+
+#: testcanvas/templates/testcanvas/about.html
+msgid "Go to flows"
+msgstr "Vai ai flussi"
+
+#: testcanvas/templates/testcanvas/about.html
+msgid "TestCanvas animated logo: a grid of cells crossed by a check mark"
+msgstr "Logo animato di TestCanvas: una griglia di celle attraversata da un segno di spunta"
+
+#: testcanvas/templates/testcanvas/about.html
+msgid "fig. 1 verification in progress"
+msgstr "fig. 1 verifica in corso"
+
+#: testcanvas/templates/testcanvas/about.html
+msgid "Free and modular"
+msgstr "Gratuito e modulare"
+
+#: testcanvas/templates/testcanvas/about.html
+msgid "Install only the plugins you need. No lock-in."
+msgstr "Installi solo i plugin che ti servono. Nessun lock-in."
+
+#: testcanvas/templates/testcanvas/about.html
+msgid "Lightweight to install"
+msgstr "Leggero da installare"
+
+#: testcanvas/templates/testcanvas/about.html
+msgid "Runs on your own servers, even with limited resources."
+msgstr "Gira sui tuoi server, anche con risorse limitate."
+
+#: testcanvas/templates/testcanvas/about.html
+msgid "Your AI, via MCP"
+msgstr "La tua AI, via MCP"
+
+#: testcanvas/templates/testcanvas/about.html
+msgid "Connects to the AI your company has already chosen. No other."
+msgstr "Si collega all’AI che l’azienda ha già scelto. Nessun’altra."
+
+#: testcanvas/templates/testcanvas/about.html
+msgid "ISTQB principles"
+msgstr "Principi ISTQB"
+
+#: testcanvas/templates/testcanvas/about.html
+msgid "Structured testing terminology and method, ready to use."
+msgstr "Terminologia e metodo del test strutturato, pronti all’uso."
+
+#: testcanvas/templates/testcanvas/about.html
+msgid "ISTQB® is a trademark of its respective owners. TestCanvas is an independent project, not affiliated with or endorsed by ISTQB."
+msgstr "ISTQB® è un marchio dei rispettivi titolari. TestCanvas è un progetto indipendente, non affiliato né approvato da ISTQB."

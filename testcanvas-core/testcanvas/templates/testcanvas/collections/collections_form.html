@@ -4,7 +4,7 @@
 {% block title %}{% if is_edit %}{% blocktranslate with title=collection.title %}Edit collection · {{ title }}{% endblocktranslate %}{% else %}{% translate "New collection" %}{% endif %}{% endblock %}
 {% block page_heading %}{% if is_edit %}{% translate "Edit collection" %}{% else %}{% translate "New collection" %}{% endif %}{% endblock %}
 {% block extra_css %}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css">
+    <link rel="stylesheet" href="{% static 'vendor/quill-2.0.3/quill.snow.css' %}">
     <link rel="stylesheet" href="{% static 'css/collection_form.css' %}?v={% now 'U' %}">
 {% endblock %}
 {% block content %}
@@ -64,6 +64,6 @@
 </div>
 {% endblock %}
 {% block extra_js %}
-    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+    <script src="{% static 'vendor/quill-2.0.3/quill.js' %}"></script>
     <script src="{% static 'js/collection_form.js' %}?v={% now 'U' %}"></script>
 {% endblock %}

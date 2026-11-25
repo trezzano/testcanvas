@@ -1633,5 +1633,35 @@ def project_field_settings(request):
     })
 
 
+@login_required
+def about(request):
+    """Render the static "About" page.
+
+    Informational page reachable from the top navbar. It states that the
+    system is powered by TestCanvas and links to the public website. No data
+    is read or written, so any authenticated user may access it.
+
+    Args:
+        request: The incoming HTTP GET request.
+
+    Returns:
+        An ``HttpResponse`` rendering the about page.
+    """
+    # Show the installed core version (from package metadata); fall back to an
+    # empty string when running from a source tree that is not pip-installed.
+    from importlib.metadata import PackageNotFoundError, version
+    try:
+        core_version = version('testcanvas-core')
+    except PackageNotFoundError:
+        core_version = ''
+
+    return render(request, 'testcanvas/about.html', {
+        # Kept in the view (not hardcoded twice in the template) so the
+        # displayed text and the href always match.
+        'testcanvas_url': 'https://testcanvas.app',
+        'core_version': core_version,
+    })
+
+
 
 

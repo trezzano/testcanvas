@@ -4,7 +4,7 @@
 {% block title %}{% blocktranslate with name=application_map.name %}Editor · {{ name }}{% endblocktranslate %}{% endblock %}
 {% block body_class %}editor-page{% endblock %}
 {% block extra_css %}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css">
+    <link rel="stylesheet" href="{% static 'vendor/quill-2.0.3/quill.snow.css' %}">
     {# Cache-buster (?v=...) forces the browser to reload the stylesheet after edits during development. #}
     <link rel="stylesheet" href="{% static 'css/map_editor.css' %}?v={% now 'U' %}">
 {% endblock %}
@@ -231,9 +231,9 @@
     </div>
 {% endblock %}
 {% block extra_js %}
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
+    <script src="{% static 'vendor/cytoscape-3.28.1/cytoscape.min.js' %}"></script>
     {# htmx is loaded once globally in base.html; do not re-include it here. #}
-    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+    <script src="{% static 'vendor/quill-2.0.3/quill.js' %}"></script>
     <script>
         window.MAP_EDITOR_CONFIG = {
             graphData: {{ graph_data_json|safe }},

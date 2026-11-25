@@ -1,0 +1,95 @@
+{% extends "testcanvas/bases/base_page.html" %}
+{% load i18n static %}
+{% comment %}
+    "About" page, linked from the shared top navbar.
+    Design inspired by the public landing page (testcanvas.app): Swiss grid,
+    ink rules, oversized headline, monospace labels and the animated logo
+    (a 3x3 canvas of cells crossed by a pink check mark = verification).
+    Styles live in static/css/about.css and use only theme tokens.
+    Context:
+      - testcanvas_url: public TestCanvas website (set in the ``about`` view).
+      - core_version:   installed testcanvas-core version, may be empty.
+{% endcomment %}
+{% block title %}{% translate "About" %}{% endblock %}
+{% block page_heading %}{% translate "About" %}{% endblock %}
+{% block header_link %}<a class="header-link full-page-spinner" href="{% url 'testcanvas:map_list' %}">← {% translate "Back to flows" %}</a>{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+{% block content %}
+<article class="about">
+    {# 1. Hero: headline + lead + actions on the left, animated logo on the right. #}
+    <section class="about__hero">
+        <div>
+            <p class="about__mono">{% translate "powered by / on-premise / istqb principles" %}</p>
+            <h2 class="about__display about__title">
+                {% translate "Powered by" %}
+                {# External link: new tab; noopener prevents window.opener access. #}
+                <a href="{{ testcanvas_url }}" target="_blank" rel="noopener noreferrer">TestCanvas</a>.
+            </h2>
+            <p class="about__lead">
+                {% translate "TestCanvas links requirements, tests and results in a single canvas." %}
+            </p>
+            <div class="about__actions">
+                <a class="about__btn about__btn--solid" href="{{ testcanvas_url }}" target="_blank" rel="noopener noreferrer">
+                    {% translate "Visit" %} testcanvas.app ↗
+                </a>
+                <a class="about__btn about__btn--ghost full-page-spinner" href="{% url 'testcanvas:map_list' %}">
+                    {% translate "Go to flows" %}
+                </a>
+            </div>
+        </div>
+        <figure class="about__figure">
+            <div class="about__figure-frame">
+                <svg viewBox="0 0 400 400" role="img"
+                     aria-label="{% translate 'TestCanvas animated logo: a grid of cells crossed by a check mark' %}">
+                    {# Ink cells of the canvas #}
+                    <rect class="about__logo-ink" x="58" y="58" width="44" height="44"/>
+                    <rect class="about__logo-ink" x="178" y="58" width="44" height="44"/>
+                    <rect class="about__logo-ink" x="178" y="178" width="44" height="44"/>
+                    <rect class="about__logo-ink" x="298" y="178" width="44" height="44"/>
+                    <rect class="about__logo-ink" x="58" y="298" width="44" height="44"/>
+                    <rect class="about__logo-ink" x="298" y="298" width="44" height="44"/>
+                    {# Check mark drawn via stroke-dashoffset (pathLength normalised to 1) #}
+                    <path class="about__logo-check" pathLength="1" d="M80 200 L200 320 L320 80"/>
+                    {# Verified cells light up in sequence as the check passes them #}
+                    <g class="about__n1"><rect class="about__logo-pink" x="52" y="172" width="56" height="56"/></g>
+                    <g class="about__n2"><rect class="about__logo-pink" x="172" y="292" width="56" height="56"/></g>
+                    <g class="about__n3"><rect class="about__logo-pink" x="292" y="52" width="56" height="56"/></g>
+                </svg>
+            </div>
+            <figcaption class="about__mono about__caption">
+                {% if core_version %}<span>CORE VERSION: {{ core_version }}</span>{% endif %}
+            </figcaption>
+        </figure>
+    </section>
+    {# 2. Feature grid: the four core promises, as on the landing page. #}
+    <section class="about__grid">
+        <div class="about__cell">
+            <p class="about__mono">01</p>
+            <h3>{% translate "Free and modular" %}</h3>
+            <p>{% translate "Install only the plugins you need. No lock-in." %}</p>
+        </div>
+        <div class="about__cell">
+            <p class="about__mono">02</p>
+            <h3>{% translate "Lightweight to install" %}</h3>
+            <p>{% translate "Runs on your own servers, even with limited resources." %}</p>
+        </div>
+        <div class="about__cell">
+            <p class="about__mono">03</p>
+            <h3>{% translate "Your AI, via MCP" %}</h3>
+            <p>{% translate "Connects to the AI your company has already chosen. No other." %}</p>
+        </div>
+        <div class="about__cell">
+            <p class="about__mono">04</p>
+            <h3>{% translate "ISTQB principles" %}</h3>
+            <p>{% translate "Structured testing terminology and method, ready to use." %}</p>
+        </div>
+    </section>
+    {# 3. Footer strip: trademark disclaimer + link. #}
+    <footer class="about__footer">
+        <p class="about__mono">{% translate "ISTQB® is a trademark of its respective owners. TestCanvas is an independent project, not affiliated with or endorsed by ISTQB." %}</p>
+        <p class="about__mono"><a href="{{ testcanvas_url }}" target="_blank" rel="noopener noreferrer">testcanvas.app</a></p>
+    </footer>
+</article>
+{% endblock %}
