@@ -2,9 +2,11 @@
     TestCanvas · Traceability graph (US -> AC -> TC)
 
     The view (flow_node_traceability) does all the data shaping and hands us a
-    ready-to-use Cytoscape `elements` array via `window.TRACEABILITY_CONFIG`:
+    ready-to-use Cytoscape `elements` array via the JSON island
+    `#tc-traceability-config` (Django `json_script`; CSP script-src 'self'):
 
-        { elements: [ { data: { id, label, type, code, detail_url } }, ... ] }
+        { elements: [ { data: { id, label, type, code, detail_url } }, ... ],
+          node_id, highlightNodeId }
 
     Node `type` is one of "us" | "ac" | "tc". Edges carry a `kind` of
     "decompose" (US -> AC) or "verify" (AC -> TC). This script only draws the
@@ -15,7 +17,27 @@
 (function () {
     'use strict';
 
-    const CONFIG = window.TRACEABILITY_CONFIG || {};
+    /**
+     * Read the graph configuration from its JSON island.
+     *
+     * Falls back to a legacy `window.TRACEABILITY_CONFIG` global (if a custom
+     * template still defines it) and finally to an empty object.
+     *
+     * @returns {Object} The parsed configuration.
+     */
+    function readConfig() {
+        const island = document.getElementById('tc-traceability-config');
+        if (island) {
+            try {
+                return JSON.parse(island.textContent);
+            } catch (err) {
+                console.error('Invalid traceability configuration', err);
+            }
+        }
+        return window.TRACEABILITY_CONFIG || {};
+    }
+
+    const CONFIG = readConfig();
     const ELEMENTS = CONFIG.elements || [];
 
     // Nothing to draw: the template already shows the empty state.

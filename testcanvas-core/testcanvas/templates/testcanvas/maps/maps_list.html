@@ -160,32 +160,6 @@
     <script src="{% static 'vendor/jquery-3.7.1/jquery.min.js' %}"></script>
     <script src="{% static 'vendor/datatables-2.1.8/dataTables.min.js' %}"></script>
     <script src="{% static 'vendor/datatables-2.1.8/dataTables.bootstrap5.min.js' %}"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            var tableEl = document.getElementById('maps-table');
-            if (!tableEl) {
-                return;  // No flows yet: nothing to enhance.
-            }
-            // Standard DataTables setup: built-in search box, paging (30 rows)
-            // and column sorting. Newest flows first (Created column, desc).
-            new DataTable(tableEl, {
-                pageLength: 30,
-                lengthMenu: [10, 30, 50, 100],
-                order: [[2, 'desc']],
-                columnDefs: [
-                    // Subflow actions hold buttons only: no sorting nor searching.
-                    {targets: 1, orderable: false, searchable: false}
-                ],
-                language: {
-                    search: "{% translate 'Search:' %}",
-                    lengthMenu: "{% translate 'Show _MENU_ flows' %}",
-                    info: "{% translate 'Showing _START_ to _END_ of _TOTAL_ flows' %}",
-                    infoEmpty: "{% translate 'No flows to show' %}",
-                    infoFiltered: "{% translate '(filtered from _MAX_ total flows)' %}",
-                    zeroRecords: "{% translate 'No matching flows found' %}",
-                    emptyTable: "{% translate 'No flows to display' %}"
-                }
-            });
-        });
-    </script>
+    {# DataTables set-up lives in a static file (CSP script-src 'self'). #}
+    <script src="{% static 'js/maps-list.js' %}"></script>
 {% endblock %}

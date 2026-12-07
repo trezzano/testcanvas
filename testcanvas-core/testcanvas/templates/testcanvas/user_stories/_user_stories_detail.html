@@ -123,7 +123,7 @@
             {% translate "Clone this User Story with all its Acceptance Criteria and Test Cases?" as clone_confirm_msg %}
             <form method="post"
                   action="{% url 'testcanvas:clone_by_uid' %}"
-                  onsubmit="if (!confirm('{{ clone_confirm_msg|escapejs }}')) return false; if (window.PageSpinner) window.PageSpinner.show(); return true;">
+                  data-confirm="{{ clone_confirm_msg }}" data-spinner>
                 {% csrf_token %}
                 <input type="hidden" name="uid" value="{{ user_story.uid }}">
                 <button type="submit" class="btn btn-secondary btn-sm"
@@ -135,7 +135,7 @@
         {% if can_write %}
         <form method="post"
               action="{% url 'testcanvas:user_story_delete' user_story.flow_node.pk user_story.pk %}"
-              onsubmit="return confirm('{% blocktranslate with code=user_story.code %}Delete user story {{ code }}?{% endblocktranslate %}');">
+              data-confirm="{% blocktranslate with code=user_story.code %}Delete user story {{ code }}?{% endblocktranslate %}">
             {% csrf_token %}
             <button type="submit" class="btn btn-danger btn-sm">🗑 {% translate "Delete" %}</button>
         </form>

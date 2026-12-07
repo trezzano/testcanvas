@@ -96,7 +96,7 @@
                                 {% if can_write %}
                                 <form method="post"
                                       action="{% url 'testcanvas:user_story_delete' flow_node.pk us.pk %}"
-                                      onsubmit="return confirm('{% blocktranslate with code=us.code %}Delete user story {{ code }}?{% endblocktranslate %}');">
+                                      data-confirm="{% blocktranslate with code=us.code %}Delete user story {{ code }}?{% endblocktranslate %}">
                                     {% csrf_token %}
                                     <button type="submit" class="btn btn-danger btn-sm">{% translate "Delete" %}</button>
                                 </form>

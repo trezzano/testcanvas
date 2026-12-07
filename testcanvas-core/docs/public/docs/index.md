@@ -37,6 +37,8 @@ For people who install and run TestCanvas.
   read or write access to users and groups.
 - [Custom theme](administration/custom-theme.md) — restyle the UI with one CSS
   file.
+- [Content Security Policy](administration/content-security-policy.md) —
+  enable a strict CSP (no inline scripts, no eval).
 
 ### Plugin development
 

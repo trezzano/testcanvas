@@ -21,14 +21,16 @@
     {# 1. Hero: headline + lead + actions on the left, animated logo on the right. #}
     <section class="about__hero">
         <div>
-            <p class="about__mono">{% translate "powered by / on-premise / istqb principles" %}</p>
+            <p class="about__mono">
             <h2 class="about__display about__title">
                 {% translate "Powered by" %}
                 {# External link: new tab; noopener prevents window.opener access. #}
                 <a href="{{ testcanvas_url }}" target="_blank" rel="noopener noreferrer">TestCanvas</a>.
             </h2>
             <p class="about__lead">
-                {% translate "TestCanvas links requirements, tests and results in a single canvas." %}
+                <br>
+                {% if core_version %}<span>CORE VERSION: {{ core_version }}</span>{% endif %}
+
             </p>
             <div class="about__actions">
                 <a class="about__btn about__btn--solid" href="{{ testcanvas_url }}" target="_blank" rel="noopener noreferrer">
@@ -59,37 +61,10 @@
                 </svg>
             </div>
             <figcaption class="about__mono about__caption">
-                {% if core_version %}<span>CORE VERSION: {{ core_version }}</span>{% endif %}
+
             </figcaption>
         </figure>
     </section>
-    {# 2. Feature grid: the four core promises, as on the landing page. #}
-    <section class="about__grid">
-        <div class="about__cell">
-            <p class="about__mono">01</p>
-            <h3>{% translate "Free and modular" %}</h3>
-            <p>{% translate "Install only the plugins you need. No lock-in." %}</p>
-        </div>
-        <div class="about__cell">
-            <p class="about__mono">02</p>
-            <h3>{% translate "Lightweight to install" %}</h3>
-            <p>{% translate "Runs on your own servers, even with limited resources." %}</p>
-        </div>
-        <div class="about__cell">
-            <p class="about__mono">03</p>
-            <h3>{% translate "Your AI, via MCP" %}</h3>
-            <p>{% translate "Connects to the AI your company has already chosen. No other." %}</p>
-        </div>
-        <div class="about__cell">
-            <p class="about__mono">04</p>
-            <h3>{% translate "ISTQB principles" %}</h3>
-            <p>{% translate "Structured testing terminology and method, ready to use." %}</p>
-        </div>
-    </section>
-    {# 3. Footer strip: trademark disclaimer + link. #}
-    <footer class="about__footer">
-        <p class="about__mono">{% translate "ISTQB® is a trademark of its respective owners. TestCanvas is an independent project, not affiliated with or endorsed by ISTQB." %}</p>
-        <p class="about__mono"><a href="{{ testcanvas_url }}" target="_blank" rel="noopener noreferrer">testcanvas.app</a></p>
-    </footer>
+
 </article>
 {% endblock %}

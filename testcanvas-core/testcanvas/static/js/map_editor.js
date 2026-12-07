@@ -1,13 +1,34 @@
 /* ==========================================================================
    TestCanvas · Map editor logic (Cytoscape graph + inspector + HTMX stories)
-   Reads runtime config from `window.MAP_EDITOR_CONFIG` injected by the template:
-       { graphData, saveUrl, userStoriesUrl, subflows, nodeUids, mapEditorUrl,
-         cloneUrl, cloneConfirmMsg, highlightNodeId, readOnly }
+   Reads runtime config from the JSON island `#tc-map-editor-config`
+   (rendered by the view with Django's `json_script`; CSP script-src 'self'):
+       { graphData, description, saveUrl, userStoriesUrl, subflows, nodeUids,
+         mapEditorUrl, cloneUrl, cloneConfirmMsg, highlightNodeId, readOnly }
    ========================================================================== */
 (function () {
     'use strict';
 
-    const CONFIG = window.MAP_EDITOR_CONFIG || {};
+    /**
+     * Read the editor configuration from its JSON island.
+     *
+     * Falls back to a legacy `window.MAP_EDITOR_CONFIG` global (if a custom
+     * template still defines it) and finally to an empty object.
+     *
+     * @returns {Object} The parsed configuration.
+     */
+    function readConfig() {
+        const island = document.getElementById('tc-map-editor-config');
+        if (island) {
+            try {
+                return JSON.parse(island.textContent);
+            } catch (err) {
+                console.error('Invalid map editor configuration', err);
+            }
+        }
+        return window.MAP_EDITOR_CONFIG || {};
+    }
+
+    const CONFIG = readConfig();
     const GRAPH_DATA = CONFIG.graphData || { elements: [] };
     const SAVE_URL = CONFIG.saveUrl;
     // Base URL with a placeholder swapped at runtime for the selected node id (HTMX request).

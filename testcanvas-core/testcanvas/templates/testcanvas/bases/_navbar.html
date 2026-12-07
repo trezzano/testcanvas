@@ -49,7 +49,7 @@
             {% get_current_language as CURRENT_LANGUAGE %}
             {% get_available_languages as AVAILABLE_LANGUAGES %}
             {% get_language_info_list for AVAILABLE_LANGUAGES as languages %}
-            <select name="language" class="lang-select form-select form-select-sm" onchange="this.form.submit()"
+            <select name="language" class="lang-select form-select form-select-sm" data-autosubmit
                     aria-label="{% translate 'Language' %}" title="{% translate 'Language' %}">
                 {% for language in languages %}
                     <option value="{{ language.code }}"{% if language.code == CURRENT_LANGUAGE %} selected{% endif %}>

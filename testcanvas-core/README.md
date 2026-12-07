@@ -66,8 +66,10 @@ For full legal terms, please read the [LICENCE.md](./LICENCE.md) file in the roo
 
 ## Requirements
 
-- Python 3.10 or later
-- Django 4.2 or later
+- Python 3.12 or later
+- Django 6.0 or later (built-in Content Security Policy support, see
+  `docs/public/docs/administration/content-security-policy.md`)
+- NetworkX 3.0 or later (installed automatically as a dependency)
 
 
 ## install the core

@@ -11,7 +11,7 @@
         <button type="button"
                 class="subflow-usage-close"
                 aria-label="{% translate 'Close' %}"
-                onclick="document.getElementById('subflow-usage-sidebar').innerHTML = '';">&times;</button>
+                data-clear-target="#subflow-usage-sidebar">&times;</button>
     </div>
     <p class="muted">
         {% blocktranslate count counter=referencing_nodes|length with name=application_map.name %}<strong>{{ name }}</strong> is used as a sub-flow by <strong>{{ counter }}</strong> node.{% plural %}<strong>{{ name }}</strong> is used as a sub-flow by <strong>{{ counter }}</strong> nodes.{% endblocktranslate %}

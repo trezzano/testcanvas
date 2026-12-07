@@ -39,18 +39,7 @@
 {% block extra_js %}
     {# Shared controller for the detail sidebar (open/close + resize + HTMX auto-open). #}
     <script src="{% static 'js/detail_sidebar.js' %}?v=20261013a"></script>
-    <script>
-        // Mark the row whose title was clicked as selected (only one at a time).
-        document.addEventListener("click", function (event) {
-            var title = event.target.closest(".collection-row__title");
-            if (!title) {
-                return;
-            }
-            document.querySelectorAll(".collection-row--selected").forEach(function (row) {
-                row.classList.remove("collection-row--selected");
-            });
-            title.closest(".collection-row").classList.add("collection-row--selected");
-        });
-    </script>
+    {# Row selection highlight (static file: CSP script-src 'self'). #}
+    <script src="{% static 'js/collections-tree.js' %}"></script>
 {% endblock %}
 

@@ -874,6 +874,8 @@ class TestCase(models.Model):
         MANUAL = "MANUAL", _("Manual")
         AUTOMATED = "AUTOMATED", _("Automated")
         SEMI_AUTOMATED = "SEMI_AUTOMATED", _("Semi-automated")
+        SKIPPED_JUST_FOR_REFERENCE = "SKIPPED_JUST_FOR_REFERENCE", _("Skipped just for reference")
+        UNABLE_TO_TEST = "UNABLE_TO_TEST", _("Unable to test")
 
     class AutomationStatus(models.TextChoices):
         """Progress of the test case along the automation roadmap."""

@@ -87,7 +87,8 @@ from testcanvas.utilities.serialization import (
 )
 
 
-API_VERSION = "2.0.0"
+# 2.1.0: added get_optional_fields_status() (backward compatible).
+API_VERSION = "2.1.0"
 
 __all__ = [
     "API_VERSION",

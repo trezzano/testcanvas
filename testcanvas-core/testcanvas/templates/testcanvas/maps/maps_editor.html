@@ -53,7 +53,7 @@
             {# Clone flow: POST to clone_by_uid, which redirects to the new copy. #}
             {% translate "Clone this flow with all its nodes, User Stories, Acceptance Criteria and Test Cases?" as clone_confirm_msg %}
             <form method="post" action="{% url 'testcanvas:clone_by_uid' %}" class="d-inline m-0"
-                  onsubmit="if (!confirm('{{ clone_confirm_msg|escapejs }}')) return false; if (window.PageSpinner) window.PageSpinner.show(); return true;">
+                  data-confirm="{{ clone_confirm_msg }}" data-spinner>
                 {% csrf_token %}
                 <input type="hidden" name="uid" value="{{ application_map.uid }}">
                 <button type="submit" class="header-link full-page-spinner"
@@ -234,23 +234,8 @@
     <script src="{% static 'vendor/cytoscape-3.28.1/cytoscape.min.js' %}"></script>
     {# htmx is loaded once globally in base.html; do not re-include it here. #}
     <script src="{% static 'vendor/quill-2.0.3/quill.js' %}"></script>
-    <script>
-        window.MAP_EDITOR_CONFIG = {
-            graphData: {{ graph_data_json|safe }},
-            description: "{{ application_map.description|escapejs }}",
-            saveUrl: "{% url 'testcanvas:map_save' application_map.pk %}",
-            userStoriesUrl: "{% url 'testcanvas:node_user_stories' application_map.pk '__NODE_ID__' %}",
-            subflows: {{ subflows_json|safe }},
-            nodeUids: {{ node_uids_json|safe }},
-            mapEditorUrl: "{% url 'testcanvas:map_editor' 0 %}",
-            {# POST endpoint that clones a node by its uid and redirects to the editor. #}
-            cloneUrl: "{% url 'testcanvas:clone_by_uid' %}",
-            cloneConfirmMsg: "{% translate 'Clone this node with all its User Stories, Acceptance Criteria and Test Cases? Unsaved changes in the editor will be lost.' as clone_node_msg %}{{ clone_node_msg|escapejs }}",
-            highlightNodeId: "{{ highlight_node_id|escapejs }}",
-            {# Read-only mode: the graph cannot be edited (the server rejects saves anyway). #}
-            readOnly: {% if can_write %}false{% else %}true{% endif %}
-        };
-    </script>
+    {# Runtime config for map_editor.js, built by the view: a non-executable JSON island (CSP script-src 'self'). #}
+    {{ map_editor_config|json_script:"tc-map-editor-config" }}
     {# Shared Cytoscape highlight helper (used by the editor and the traceability graph). #}
     <script src="{% static 'js/cytoscape_highlight.js' %}?v={% now 'U' %}"></script>
     {# Cache-buster (?v=...) forces the browser to reload the script after edits during development. #}

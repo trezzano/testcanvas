@@ -127,7 +127,7 @@
              {% translate "Clone this Acceptance Criterion with all its Test Cases?" as clone_confirm_msg %}
              <form method="post"
                    action="{% url 'testcanvas:clone_by_uid' %}"
-                   onsubmit="if (!confirm('{{ clone_confirm_msg|escapejs }}')) return false; if (window.PageSpinner) window.PageSpinner.show(); return true;">
+                   data-confirm="{{ clone_confirm_msg }}" data-spinner>
                  {% csrf_token %}
                  <input type="hidden" name="uid" value="{{ criterion.uid }}">
                  <button type="submit" class="btn btn-secondary btn-sm"
@@ -139,7 +139,7 @@
          {% if can_write %}
          <form method="post"
                action="{% url 'testcanvas:acceptance_criterion_delete' criterion.pk %}"
-               onsubmit="return confirm('{% blocktranslate with code=criterion.code %}Delete acceptance criterion {{ code }}?{% endblocktranslate %}');">
+               data-confirm="{% blocktranslate with code=criterion.code %}Delete acceptance criterion {{ code }}?{% endblocktranslate %}">
              {% csrf_token %}
              <button type="submit" class="btn btn-danger btn-sm">🗑 {% translate "Delete" %}</button>
          </form>

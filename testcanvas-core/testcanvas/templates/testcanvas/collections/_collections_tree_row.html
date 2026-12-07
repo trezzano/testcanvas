@@ -10,7 +10,7 @@
        hx-get="{% url 'testcanvas:collection_detail' node.id %}"
        hx-target="#detail-sidebar-body"
        hx-swap="innerHTML"
-       onclick="return false;">{{ node.title }}</a>
+       data-prevent-default>{{ node.title }}</a>
     <span class="collection-row__count" title="{% translate 'Maps in this collection' %}">{{ node.maps_count }}</span>
 {% else %}
     <span class="collection-row__title muted" title="{% translate 'You do not have access to this collection' %}">{{ node.title }}</span>

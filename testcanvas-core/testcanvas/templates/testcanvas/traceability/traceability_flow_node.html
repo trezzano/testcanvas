@@ -101,20 +101,14 @@
 {% endblock %}
 {% block extra_js %}
     <script src="{% static 'vendor/cytoscape-3.28.1/cytoscape.min.js' %}"></script>
-    <script>
-        // Ready-to-use Cytoscape elements (nodes + edges) built by the view.
-        // Each node already carries its label, type, coverage flag and edit URL,
-        // so the JS only has to draw the graph — no data reshaping needed.
-        window.TRACEABILITY_CONFIG = {
-            elements: {{ elements_json|safe }},
-            // Flow Node id: used to key the saved viewport (zoom + pan) so each
-            // node keeps its own graph position across page navigations.
-            node_id: {{ flow_node.pk }},
-            // Optional node to transiently highlight when the page is opened via
-            // a UID deep-link (empty = nothing to highlight). Mirrors the map editor.
-            highlightNodeId: "{{ highlight_node_id|escapejs }}"
-        };
-    </script>
+    {% comment %}
+        Runtime config for traceability.js, built by the view: ready-to-use
+        Cytoscape elements (nodes + edges with label, type, coverage flag and
+        edit URL), the flow node id (keys the saved viewport) and the optional
+        UID deep-link highlight. Rendered as a non-executable JSON island so
+        the page works under a CSP with script-src 'self'.
+    {% endcomment %}
+    {{ traceability_config|json_script:"tc-traceability-config" }}
     {# Shared Cytoscape highlight helper (used by the editor and the traceability graph). #}
     <script src="{% static 'js/cytoscape_highlight.js' %}?v=20261001b"></script>
     {# Shared controller for the detail sidebar (open/close + HTMX auto-open). #}

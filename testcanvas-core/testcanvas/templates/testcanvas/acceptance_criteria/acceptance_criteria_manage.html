@@ -86,7 +86,7 @@
 {% if can_write %}
                                 <form method="post"
                                       action="{% url 'testcanvas:acceptance_criterion_delete' ac.pk %}"
-                                      onsubmit="return confirm('{% blocktranslate with code=ac.code %}Delete acceptance criterion {{ code }}?{% endblocktranslate %}');">
+                                      data-confirm="{% blocktranslate with code=ac.code %}Delete acceptance criterion {{ code }}?{% endblocktranslate %}">
                                     {% csrf_token %}
                                     <button type="submit" class="btn btn-danger btn-sm">{% translate "Delete" %}</button>
                                 </form>

@@ -522,19 +522,29 @@ def flow_node_traceability(request, node_id):
     us_count = len(user_stories)
     ac_count = len(seen_ac)
     tc_count = len(seen_tc)
+    highlight_node_id = request.GET.get('highlight', '')
 
     context = {
         'flow_node': flow_node,
         'application_map': flow_node.application_map,
         # Ready-to-use Cytoscape elements: the JS feeds this straight in.
+        # ``elements_json`` is kept for the template's empty-state check.
         'elements_json': json.dumps(nodes + edges),
+        # Runtime config for js/traceability.js, rendered with ``json_script``
+        # (non-executable JSON island) so the page works under a CSP with
+        # ``script-src 'self'``. ``node_id`` keys the saved viewport per node.
+        'traceability_config': {
+            'elements': nodes + edges,
+            'node_id': flow_node.pk,
+            'highlightNodeId': highlight_node_id,
+        },
         'us_count': us_count,
         'ac_count': ac_count,
         'tc_count': tc_count,
         # Transient highlight marker for a UID deep-link (empty = none). It is
         # purely presentational and never persisted; the front-end matches it
         # against a Cytoscape node id (e.g. ``AC_12``). Mirrors ``map_editor``.
-        'highlight_node_id': request.GET.get('highlight', ''),
+        'highlight_node_id': highlight_node_id,
         # Hides the add/edit controls for read-only users.
         'can_write': can_write(request.user, flow_node),
         # Plugin extension slot: widgets (progress, buttons, dividers, …) that
@@ -1103,11 +1113,36 @@ def map_editor(request, pk):
     # into ``graph_data``; an empty string means "no node to highlight".
     highlight_node_id = request.GET.get('highlight', '')
 
+    # Runtime configuration for js/map_editor.js. It is rendered with Django's
+    # ``json_script`` filter (a non-executable <script type="application/json">
+    # island) instead of being interpolated into inline JavaScript, so the page
+    # works under a CSP with ``script-src 'self'`` and JSON can never break out
+    # of the script element. URL templates keep their placeholders
+    # (``__NODE_ID__`` and pk ``0``) that the front-end swaps at runtime.
+    map_editor_config = {
+        'graphData': graph_data,
+        'description': application_map.description or '',
+        'saveUrl': reverse('testcanvas:map_save', args=[application_map.pk]),
+        'userStoriesUrl': reverse(
+            'testcanvas:node_user_stories', args=[application_map.pk, '__NODE_ID__'],
+        ),
+        'subflows': subflows,
+        'nodeUids': node_uids,
+        'mapEditorUrl': reverse('testcanvas:map_editor', args=[0]),
+        # POST endpoint that clones a node by its uid and redirects to the editor.
+        'cloneUrl': reverse('testcanvas:clone_by_uid'),
+        'cloneConfirmMsg': _(
+            'Clone this node with all its User Stories, Acceptance Criteria and '
+            'Test Cases? Unsaved changes in the editor will be lost.'
+        ),
+        'highlightNodeId': highlight_node_id,
+        # Read-only mode: the graph cannot be edited (the server rejects saves anyway).
+        'readOnly': not user_can_write,
+    }
+
     context = {
         'application_map': application_map,
-        'graph_data_json': json.dumps(graph_data),
-        'subflows_json': json.dumps(subflows),
-        'node_uids_json': json.dumps(node_uids),
+        'map_editor_config': map_editor_config,
         'collections': collections,
         # Read-only mode: hides Save/Clone/Delete and the editing tools.
         'can_write': user_can_write,
