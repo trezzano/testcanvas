@@ -25,7 +25,8 @@
             <h2 class="about__display about__title">
                 {% translate "Powered by" %}
                 {# External link: new tab; noopener prevents window.opener access. #}
-                <a href="{{ testcanvas_url }}" target="_blank" rel="noopener noreferrer">TestCanvas</a>.
+                <!-- <a href="{{ testcanvas_url }}" target="_blank" rel="noopener noreferrer">TestCanvas</a>. -->
+                TestCanvas
             </h2>
             <p class="about__lead">
                 <br>
@@ -33,9 +34,11 @@
 
             </p>
             <div class="about__actions">
+                <!--
                 <a class="about__btn about__btn--solid" href="{{ testcanvas_url }}" target="_blank" rel="noopener noreferrer">
                     {% translate "Visit" %} testcanvas.app ↗
                 </a>
+                -->
                 <a class="about__btn about__btn--ghost full-page-spinner" href="{% url 'testcanvas:map_list' %}">
                     {% translate "Go to flows" %}
                 </a>

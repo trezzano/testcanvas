@@ -3,6 +3,7 @@
    Reads runtime config from the JSON island `#tc-map-editor-config`
    (rendered by the view with Django's `json_script`; CSP script-src 'self'):
        { graphData, description, saveUrl, userStoriesUrl, subflows, nodeUids,
+         nodeStories, userStoryManageUrl, ctxMenuLabels,
          mapEditorUrl, cloneUrl, cloneConfirmMsg, highlightNodeId, readOnly }
    ========================================================================== */
 (function () {
@@ -537,6 +538,90 @@
     }
     cy.on('select', 'node, edge', syncInspector);
     cy.on('unselect', 'node, edge', syncInspector);
+
+    /* ===================== Node context menu (right click) ===================== */
+    // Right-clicking a node opens a small action menu. Its main purpose is a
+    // direct jump to the node's User Story page; the story page is keyed by
+    // FlowNode pk, so we rely on the server-provided `nodeStories` mapping
+    // (local_graph_id -> {pk, count}). Unsaved nodes have no FlowNode yet.
+    const ctxMenu = document.getElementById('node-context-menu');
+    const NODE_STORIES = CONFIG.nodeStories || {};
+    const STORY_MANAGE_URL = CONFIG.userStoryManageUrl || '';
+    const CTX_LABELS = Object.assign({
+        openStories: 'Open User Stories (%(count)s)',
+        openStoriesNewTab: 'Open User Stories in a new tab',
+        noStories: 'No User Stories',
+        saveFirst: 'Save the map first',
+        showInSidebar: 'Show in sidebar',
+    }, CONFIG.ctxMenuLabels || {});
+
+    /** Hide the node context menu. */
+    function hideCtxMenu() {
+        if (ctxMenu) ctxMenu.classList.remove('show');
+    }
+
+    /**
+     * Append an item to the context menu.
+     *
+     * @param {string} label Visible text (set via textContent, never as HTML).
+     * @param {Function} onClick Action run when the item is clicked.
+     * @param {boolean} [disabled=false] Render the item greyed out and inert.
+     */
+    function addCtxItem(label, onClick, disabled = false) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.className = 'dropdown-item' + (disabled ? ' disabled' : '');
+        a.href = '#';
+        a.textContent = label;
+        a.addEventListener('click', (e) => {
+            e.preventDefault();
+            hideCtxMenu();
+            if (!disabled) onClick();
+        });
+        li.appendChild(a);
+        ctxMenu.appendChild(li);
+    }
+
+    if (ctxMenu) {
+        cy.on('cxttap', 'node', (evt) => {
+            const node = evt.target;
+            const info = NODE_STORIES[node.id()];  // undefined for unsaved nodes
+            ctxMenu.innerHTML = '';
+
+            if (info && info.count > 0) {
+                // Swap only the placeholder pk segment ("/0/") of the reversed URL.
+                const url = STORY_MANAGE_URL.replace('/0/', '/' + info.pk + '/');
+                addCtxItem(
+                    '📖 ' + CTX_LABELS.openStories.replace('%(count)s', info.count),
+                    () => { window.location.href = url; },
+                );
+                addCtxItem('↗ ' + CTX_LABELS.openStoriesNewTab,
+                    () => window.open(url, '_blank', 'noopener'));
+            } else {
+                addCtxItem(info ? CTX_LABELS.noStories : CTX_LABELS.saveFirst, () => {}, true);
+            }
+            addCtxItem(CTX_LABELS.showInSidebar, () => {
+                cy.$(':selected').unselect();
+                node.select();
+                activateTab('stories');
+            });
+
+            // Position at the pointer (viewport coordinates, menu is position:fixed).
+            const e = evt.originalEvent;
+            ctxMenu.style.left = e.clientX + 'px';
+            ctxMenu.style.top = e.clientY + 'px';
+            ctxMenu.classList.add('show');
+        });
+
+        // Close the menu on any other interaction with the canvas or page.
+        cy.on('tap pan zoom', hideCtxMenu);
+        document.addEventListener('click', (e) => {
+            if (!ctxMenu.contains(e.target)) hideCtxMenu();
+        });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideCtxMenu(); });
+        // Suppress the browser's native context menu over the graph canvas.
+        document.getElementById('cy').addEventListener('contextmenu', (e) => e.preventDefault());
+    }
 
     // Inspector input handlers.
     nodeNameInput.addEventListener('input', () => {

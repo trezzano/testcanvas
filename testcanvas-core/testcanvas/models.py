@@ -94,7 +94,7 @@ def uid_field(prefix: str) -> models.CharField:
         a new prefixed UID.
     """
     return models.CharField(
-        max_length=20,
+        max_length=32,
         unique=True,
         default=partial(generate_humanized_uid, prefix=prefix),
         editable=False,
@@ -130,7 +130,7 @@ class ApplicationMapsCollection(models.Model):
     )
 
     title = models.CharField(
-        max_length=150,
+        max_length=255,
         help_text=_("Collection title (e.g., 'Checkout Area')."),
     )
     # Rich-text HTML description, edited in the front-end and stored verbatim,
@@ -372,7 +372,7 @@ class ApplicationMap(models.Model):
     Main container for the application flow graph. 
     Uses serializes natively into Cytoscape.js format.
     """
-    name = models.CharField(max_length=150, help_text=_("Global flow name (e.g., 'Checkout Flow')"))
+    name = models.CharField(max_length=255, help_text=_("Global flow name (e.g., 'Checkout Flow')"))
     created_at = models.DateTimeField(auto_now_add=True)
     description = models.TextField(blank=True)
 
@@ -426,7 +426,9 @@ class ApplicationMap(models.Model):
             if node_id is None:
                 continue
             nodes[str(node_id)] = {
-                'title': (data.get('name') or '')[:100],
+                # Truncate to the real column size (read from the model) so the
+                # limit never drifts from the FlowNode.title definition.
+                'title': (data.get('name') or '')[:FlowNode._meta.get_field('title').max_length],
                 'description': data.get('description') or '',
             }
         return nodes
@@ -478,17 +480,17 @@ class FlowNode(models.Model):
     ]
 
     application_map = models.ForeignKey(ApplicationMap, on_delete=models.CASCADE, related_name='relational_nodes')
-    local_graph_id = models.CharField(max_length=50, help_text=_("ID matching the node.data.id inside the NetworkX graph"))
+    local_graph_id = models.CharField(max_length=255, help_text=_("ID matching the node.data.id inside the NetworkX graph"))
     # Unlike local_graph_id (unique only within a single map), ``uid`` is
     # unique across every map, so it is safe to expose as a stable node
     # reference, e.g. to an LLM.
     uid = uid_field("FNU")
-    title = models.CharField(max_length=100)
+    title = models.CharField(max_length=255)
     description = models.TextField(blank=True)
 
     # Nature of the node (pure testable leaf vs. reference to another flow).
     node_type = models.CharField(
-        max_length=10,
+        max_length=20,
         choices=NODE_TYPE_CHOICES,
         default=PURE,
         help_text=_(
@@ -642,30 +644,30 @@ class UserStory(models.Model):
     # globally unique identifier of a story is ``uid``. This lets a
     # duplicated flow keep the same story codes as the original one.
     code = models.CharField(
-        max_length=200,
+        max_length=255,
         help_text=_("Traceability label (not unique), e.g. US-01. The stable identifier is uid."),
         verbose_name=_("Code")
     )
     title = models.CharField(
-        max_length=150,
+        max_length=255,
         verbose_name=_("Title")
     )
 
     # Breakdown to enforce Agile syntax structure
     as_a = models.CharField(
-        max_length=100,
+        max_length=255,
         blank=True,
         help_text=_("The actor/role persona (e.g., Guest Customer)"),
         verbose_name=_("As a...")
     )
     i_want_to = models.CharField(
-        max_length=255,
+        max_length=1000,
         blank=True,
         help_text=_("The core action or feature required from the system"),
         verbose_name=_("I want to...")
     )
     so_that = models.CharField(
-        max_length=255,
+        max_length=1000,
         blank=True,
         help_text=_("The underlying business value or user benefit"),
         verbose_name=_("So that...")
@@ -679,7 +681,7 @@ class UserStory(models.Model):
     )
 
     priority = models.CharField(
-        max_length=10,
+        max_length=20,
         choices=Priority.choices,
         default=Priority.MEDIUM,
         verbose_name=_("Priority")
@@ -693,14 +695,14 @@ class UserStory(models.Model):
         verbose_name=_("Story Points"),
     )
     risk_level = models.CharField(
-        max_length=10,
+        max_length=20,
         choices=RiskLevel.choices,
         blank=True,
         help_text=_("Risk level used for risk-based testing."),
         verbose_name=_("Risk Level"),
     )
     status = models.CharField(
-        max_length=15,
+        max_length=30,
         choices=Status.choices,
         blank=True,
         help_text=_("Lifecycle status of the story."),
@@ -739,7 +741,7 @@ class AcceptanceCriterion(models.Model):
     )
     # Long enough to hold prefixed copies (e.g. "copy_copy_AC-01.1").
     code = models.CharField(
-        max_length=200,
+        max_length=255,
         help_text=_("E.g., AC-01.1")
     )
 
@@ -778,7 +780,7 @@ class AcceptanceCriterion(models.Model):
         ('MAINTAINABILITY', _('Non-Functional: Compatibility / Maintainability')),
     ]
     criterion_type = models.CharField(
-        max_length=25,
+        max_length=50,
         choices=CRITERION_TYPE_CHOICES,
         default='FUNCTIONAL',
     )
@@ -801,14 +803,14 @@ class AcceptanceCriterion(models.Model):
         ANALYSIS = 'ANALYSIS', _('Analysis')
 
     moscow_priority = models.CharField(
-        max_length=10,
+        max_length=20,
         choices=MoscowPriority.choices,
         blank=True,
         help_text=_("MoSCoW prioritisation of the criterion."),
         verbose_name=_("MoSCoW Priority"),
     )
     verification_method = models.CharField(
-        max_length=20,
+        max_length=30,
         choices=VerificationMethod.choices,
         blank=True,
         help_text=_("Method used to verify the criterion."),
@@ -903,28 +905,28 @@ class TestCase(models.Model):
         REGRESSION = "REGRESSION", _("Regression")
 
     execution_type = models.CharField(
-        max_length=20,
+        max_length=50,
         choices=ExecutionType.choices,
         blank=True,
         help_text=_("Whether the test case is manual, automated or semi-automated."),
         verbose_name=_("Execution Type"),
     )
     automation_status = models.CharField(
-        max_length=20,
+        max_length=30,
         choices=AutomationStatus.choices,
         blank=True,
         help_text=_("Automation roadmap status of the test case."),
         verbose_name=_("Automation Status"),
     )
     test_level = models.CharField(
-        max_length=20,
+        max_length=30,
         choices=TestLevel.choices,
         blank=True,
         help_text=_("ISTQB test level (unit, integration, system, acceptance)."),
         verbose_name=_("Test Level"),
     )
     test_type = models.CharField(
-        max_length=20,
+        max_length=30,
         choices=TestType.choices,
         blank=True,
         help_text=_("ISTQB test type (functional, non-functional, ...)."),
@@ -941,7 +943,7 @@ class TestCase(models.Model):
 
     # Long enough to hold prefixed copies (e.g. "copy_copy_TC-01.1.1").
     code = models.CharField(
-        max_length=200,
+        max_length=255,
         help_text=_("E.g., TC-01.1.1"),
         verbose_name=_("Code"),
     )
@@ -998,11 +1000,11 @@ class FieldVisibilityPreference(models.Model):
     """
 
     target_model = models.CharField(
-        max_length=50,
+        max_length=100,
         help_text=_("Model class name the field belongs to (e.g. 'TestCase')."),
     )
     field_name = models.CharField(
-        max_length=50,
+        max_length=100,
         help_text=_("Optional field name being toggled (e.g. 'execution_type')."),
     )
     is_visible = models.BooleanField(

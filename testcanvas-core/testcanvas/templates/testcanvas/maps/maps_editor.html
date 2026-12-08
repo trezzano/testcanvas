@@ -188,6 +188,8 @@
         </aside>
         <button class="sidebar-toggle-tab" id="sidebar-reopen" title="{% translate 'Show properties' %}">☰</button>
         <div id="cy"></div>
+        {# Right-click context menu for graph nodes (items built by map_editor.js). #}
+        <ul id="node-context-menu" class="dropdown-menu node-context-menu" role="menu"></ul>
 
         {# ---- Right sidebar: node/edge operations (collapsible, mirrors the left one) ---- #}
         <aside class="map-sidebar map-sidebar--right{% if not can_write %} d-none{% endif %}" id="ops-sidebar">

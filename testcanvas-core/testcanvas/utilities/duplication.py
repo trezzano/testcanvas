@@ -135,7 +135,7 @@ def _clone_application_map(original_map: ApplicationMap) -> ApplicationMap:
     # ApplicationMap.sync_flow_nodes), so the nodes already exist afterwards.
     new_map = _copy_instance(
         original_map,
-        name=_add_copy_prefix(original_map.name, max_length=150),
+        name=_add_copy_prefix(original_map.name, max_length=ApplicationMap._meta.get_field("name").max_length),
         graph_data=copy.deepcopy(original_map.graph_data),
     )
 
@@ -166,7 +166,7 @@ def _clone_flow_node(original_node: FlowNode) -> FlowNode:
             graph is not valid.
     """
     application_map = original_node.application_map
-    new_title = _add_copy_prefix(original_node.title, max_length=100)
+    new_title = _add_copy_prefix(original_node.title, max_length=FlowNode._meta.get_field("title").max_length)
 
     # Work on a copy of the graph, so the map is only changed when saved.
     graph_data = copy.deepcopy(application_map.graph_data)
@@ -220,7 +220,7 @@ def _clone_user_story(original_story: UserStory, target_node: FlowNode, is_root:
     """
     new_title = original_story.title
     if is_root:
-        new_title = _add_copy_prefix(original_story.title, max_length=150)
+        new_title = _add_copy_prefix(original_story.title, max_length=UserStory._meta.get_field("title").max_length)
 
     new_story = _copy_instance(
         original_story,

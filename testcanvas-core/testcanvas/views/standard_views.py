@@ -7,6 +7,7 @@ from django.contrib.auth import login as auth_login, logout as auth_logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.db.models import Count
 from django.http import JsonResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.templatetags.static import static
@@ -1094,6 +1095,17 @@ def map_editor(request, pk):
         for fn in application_map.relational_nodes.all()
     }
 
+    # Map each Cytoscape node id to its FlowNode pk and User Story count, so
+    # the editor's right-click context menu can deep-link to the User Story
+    # page (keyed by FlowNode pk, not by local_graph_id) only when the node
+    # actually has stories. A single annotated query avoids N+1 lookups.
+    node_stories = {
+        fn.local_graph_id: {'pk': fn.pk, 'count': fn.story_count}
+        for fn in application_map.relational_nodes.annotate(
+            story_count=Count('user_stories'),
+        )
+    }
+
     # Collections the map can be attached to. Passed as real objects so the
     # header <select> is rendered server-side (the current one pre-selected),
     # letting the user (re)group this map on the next Save. Only writable
@@ -1128,6 +1140,19 @@ def map_editor(request, pk):
         ),
         'subflows': subflows,
         'nodeUids': node_uids,
+        # Per-node FlowNode pk + story count for the node context menu.
+        'nodeStories': node_stories,
+        # Flow-node traceability page (same target as the "Traceability matrix"
+        # button) with a placeholder FlowNode pk (0) swapped by the front-end.
+        'userStoryManageUrl': reverse('testcanvas:flow_node_traceability', args=[0]),
+        # Translated context-menu labels ("%(count)s" is replaced client-side).
+        'ctxMenuLabels': {
+            'openStories': _('Open User Stories (%(count)s)'),
+            'openStoriesNewTab': _('Open User Stories in a new tab'),
+            'noStories': _('No User Stories'),
+            'saveFirst': _('Save the map first'),
+            'showInSidebar': _('Show in sidebar'),
+        },
         'mapEditorUrl': reverse('testcanvas:map_editor', args=[0]),
         # POST endpoint that clones a node by its uid and redirects to the editor.
         'cloneUrl': reverse('testcanvas:clone_by_uid'),

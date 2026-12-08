@@ -252,3 +252,10 @@ body.editor-page { margin: 0; }
 #description-editor { min-height: 240px; background: #fff; }
 #description-editor .ql-editor { min-height: 240px; font-size: .95rem; }
 
+/* Right-click context menu on graph nodes (see map_editor.js). Fixed so it is
+   positioned with the pointer's viewport coordinates, above the canvas. */
+.node-context-menu {
+    position: fixed;
+    z-index: 1080;
+    min-width: 14rem;
+}
